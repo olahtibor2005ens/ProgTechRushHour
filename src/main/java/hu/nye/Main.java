@@ -2,6 +2,7 @@ package hu.nye;
 
 import hu.nye.config.GameConfig;
 import hu.nye.model.MapVO;
+import hu.nye.service.CarMover;
 import hu.nye.service.map.MapCreator;
 import hu.nye.service.map.MapPrinter;
 import hu.nye.service.map.MapReader;
@@ -19,8 +20,6 @@ public class Main {
                         .withMap(MapReader.readMap("testMap.txt"))
         );
 
-
-        System.out.println(MapPrinter.printMap(map1.getMap()));
 
     }
 }
