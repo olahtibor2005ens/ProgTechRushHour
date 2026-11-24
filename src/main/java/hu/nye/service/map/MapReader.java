@@ -33,7 +33,6 @@ public class MapReader {
             return MapCreator.createMap(10,10);
         }catch (Exception e){
             System.err.println("Invalid File!");
-            System.err.println(e);
             return MapCreator.createMap(10,10);
         }
     }
