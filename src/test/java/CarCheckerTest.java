@@ -15,15 +15,8 @@ public class CarCheckerTest {
     @BeforeAll
     public static void readMap(){
         GameConfig config = GameConfig.getInstance();
-        int numberOfColumns = config.getNumberOfColumns();
-        int numberOfRows = config.getNumberOfRows();
 
-        map = new MapVO(
-                MapVO.builder()
-                        .withNumberOfColumns(numberOfColumns)
-                        .withNumberOfRows(numberOfRows)
-                        .withMap(MapReader.readMap("testMap.txt"))
-        );
+        map = MapReader.readMap("testMap.txt");
     }
 
     @Test

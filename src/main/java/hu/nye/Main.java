@@ -2,8 +2,6 @@ package hu.nye;
 
 import hu.nye.config.GameConfig;
 import hu.nye.model.MapVO;
-import hu.nye.service.CarMover;
-import hu.nye.service.map.MapCreator;
 import hu.nye.service.map.MapPrinter;
 import hu.nye.service.map.MapReader;
 
@@ -13,12 +11,10 @@ public class Main {
         int numberOfColumns = config.getNumberOfColumns();
         int numberOfRows = config.getNumberOfRows();
 
-        MapVO map1 = new MapVO(
-                MapVO.builder()
-                        .withNumberOfColumns(numberOfColumns)
-                        .withNumberOfRows(numberOfRows)
-                        .withMap(MapReader.readMap("testMap.txt"))
-        );
+        MapVO map1 = MapReader.readMap("testMap.txt");
+        map1.bakeMap();
+
+        System.out.println(MapPrinter.printMap(map1.getMap()));
 
 
     }
