@@ -2,20 +2,16 @@ package hu.nye;
 
 import hu.nye.config.GameConfig;
 import hu.nye.model.MapVO;
+import hu.nye.service.map.MapHelper;
 import hu.nye.service.map.MapPrinter;
 import hu.nye.service.map.MapReader;
 
 public class Main {
     public static void main(String[] args) {
-        GameConfig config = GameConfig.getInstance();
-        int numberOfColumns = config.getNumberOfColumns();
-        int numberOfRows = config.getNumberOfRows();
 
         MapVO map1 = MapReader.readMap("testMap.txt");
-        map1.bakeMap();
 
         System.out.println(MapPrinter.printMap(map1.getMap()));
-
 
     }
 }

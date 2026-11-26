@@ -76,12 +76,21 @@ public class MapReader {
                 line2 = br.readLine();
             }
 
-            return new MapVO(MapVO.builder()
+            MapVO result = new MapVO(MapVO.builder()
                     .withNumberOfColumns(numberOfColumns)
                     .withNumberOfRows(numberOfRows)
                     .withMap(map)
                     .withCarList(carList)
             );
+
+            if(MapHelper.doCarsOverlap(result)){
+                //TODO implement exception for this
+                throw new Exception();
+            }
+
+            MapHelper.bakeMap(result);
+
+            return result;
         }catch (IOException | NullPointerException e){
             System.err.println("File not found!");
             return new MapVO(MapVO.builder()

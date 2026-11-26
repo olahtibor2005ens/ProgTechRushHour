@@ -41,6 +41,14 @@ public final class MapVO {
         return deepCopy(map);
     }
 
+    public void setMap(int[][] map){
+        for (int i = 0; i < numberOfColumns; i++) {
+            for (int j = 0; j < numberOfRows; j++) {
+                this.map[i][j] = map[i][j];
+            }
+        }
+    }
+
 
     public List<CarVO> getCarList() {
         return carList;
@@ -50,15 +58,7 @@ public final class MapVO {
         return new Builder();
     }
 
-    public void bakeMap(){
-        for(CarVO c: carList){
-            int[][] occupiedSpaces = c.getOccupiedSpaces();
 
-            for (int i = 0; i < occupiedSpaces.length; i++) {
-                map[occupiedSpaces[i][0]][occupiedSpaces[i][1]] = c.getTileID().getId();
-            }
-        }
-    }
 
     public static final class Builder {
         private int numberOfColumns;
