@@ -1,4 +1,3 @@
-import hu.nye.config.GameConfig;
 import hu.nye.model.MapVO;
 import hu.nye.service.CarMover;
 import hu.nye.service.map.MapReader;
@@ -14,8 +13,6 @@ public class CarCheckerTest {
 
     @BeforeAll
     public static void readMap(){
-        GameConfig config = GameConfig.getInstance();
-
         map = MapReader.readMap("testMap.txt");
     }
 

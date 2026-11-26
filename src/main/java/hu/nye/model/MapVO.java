@@ -15,7 +15,7 @@ public final class MapVO {
         this.carList = builder.carList;
     }
 
-    public int[][] deepCopy(int[][] map){
+    public int[][] deepCopy(int[][] map) {
         int[][] copy = new int[numberOfRows][];
 
         for (int i = 0; i < numberOfRows; i++) {
@@ -41,7 +41,7 @@ public final class MapVO {
         return deepCopy(map);
     }
 
-    public void setMap(int[][] map){
+    public void setMap(int[][] map) {
         for (int i = 0; i < numberOfColumns; i++) {
             for (int j = 0; j < numberOfRows; j++) {
                 this.map[i][j] = map[i][j];
@@ -54,7 +54,7 @@ public final class MapVO {
         return carList;
     }
 
-    public static Builder builder(){
+    public static Builder builder() {
         return new Builder();
     }
 
@@ -66,30 +66,30 @@ public final class MapVO {
         private int[][] map;
         private List<CarVO> carList;
 
-        public Builder withNumberOfColumns(int numberOfColumns){
+        public Builder withNumberOfColumns(int numberOfColumns) {
             this.numberOfColumns = numberOfColumns;
             return this;
         }
 
-        public Builder withNumberOfRows(int numberOfRows){
+        public Builder withNumberOfRows(int numberOfRows) {
             this.numberOfRows = numberOfRows;
             return this;
         }
 
 
-        public Builder withMap(int[][] map){
+        public Builder withMap(int[][] map) {
             this.map = map;
             return this;
         }
 
-        public Builder withCarList(List<CarVO> carList){
+        public Builder withCarList(List<CarVO> carList) {
             this.carList = carList;
             return this;
         }
 
 
-        public MapVO build(){
-            if (numberOfRows <= 0 || numberOfColumns <= 0){
+        public MapVO build() {
+            if (numberOfRows <= 0 || numberOfColumns <= 0) {
                 throw new IllegalStateException("The dimensions of the board cannot be lower than 0.");
             }
 

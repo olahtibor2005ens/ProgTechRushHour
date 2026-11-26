@@ -5,20 +5,20 @@ import hu.nye.model.MapTileIDs;
 
 public class MapPrinter {
 
-    public static String printMap(int[][] map){
+    public static String printMap(int[][] map) {
         String result = "\t   ";
         GameConfig config = GameConfig.getInstance();
 
-        for (int i = 0; i < config.getNumberOfColumns()-2; i++) {
-            result = result.concat(" " + Character.toString('a'+i) + " ");
+        for (int i = 0; i < config.getNumberOfColumns() - 2; i++) {
+            result = result.concat(" " + Character.toString('a' + i) + " ");
         }
 
         result = result.concat("\n");
 
         for (int i = 0; i < config.getNumberOfRows(); i++) {
-            if (i == 0 || i == config.getNumberOfRows()-1){
+            if (i == 0 || i == config.getNumberOfRows() - 1) {
                 result = result.concat("    ");
-            }else{
+            } else {
                 result = result.concat((i) + ".\t");
             }
             for (int j = 0; j < config.getNumberOfColumns(); j++) {

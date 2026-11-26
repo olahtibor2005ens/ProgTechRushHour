@@ -44,34 +44,36 @@ public class CarVO {
         return vertical;
     }
 
-    public int[][] getOccupiedSpaces(){
+    public int[][] getOccupiedSpaces() {
         int[][] result = new int[length][2];
 
         for (int i = 0; i < length; i++) {
-            result[i][0] = posX + (vertical ? 1:0)*i;
-            result[i][1] = posY + (vertical ? 0:1)*i;
+            result[i][0] = posX + (vertical ? 1 : 0) * i;
+            result[i][1] = posY + (vertical ? 0 : 1) * i;
         }
 
         return result;
     }
 
-    public MapTileIDs getTileID(){
-        if (type == 1 && vertical){
+    public MapTileIDs getTileID() {
+        if (type == 1 && vertical) {
             return MapTileIDs.VERTICAL;
-        }else if (type == 1 && !vertical){
+        } else if (type == 1 && !vertical) {
             return MapTileIDs.HORIZONTAL;
-        }else if (type == 2){
+        } else if (type == 2) {
             return MapTileIDs.PLAYER;
-        }else if (type == 3){
+        } else if (type == 3) {
             return MapTileIDs.AI;
         }
         //LOG
         return MapTileIDs.EMPTY;
     }
 
-    public static Builder builder(){return new Builder();}
+    public static Builder builder() {
+        return new Builder();
+    }
 
-    public static final class Builder{
+    public static final class Builder {
         private int posX;
         private int posY;
         private int length;
@@ -79,32 +81,32 @@ public class CarVO {
         private int type;
 
 
-        public Builder withPosX(int posX){
+        public Builder withPosX(int posX) {
             this.posX = posX;
             return this;
         }
 
-        public Builder withPosY(int posY){
+        public Builder withPosY(int posY) {
             this.posY = posY;
             return this;
         }
 
-        public Builder withLength(int length){
+        public Builder withLength(int length) {
             this.length = length;
             return this;
         }
 
-        public Builder withVertical(boolean vertical){
+        public Builder withVertical(boolean vertical) {
             this.vertical = vertical;
             return this;
         }
 
-        public Builder withType(int type){
+        public Builder withType(int type) {
             this.type = Math.clamp(type, 1, 3);
             return this;
         }
 
-        public CarVO build(){
+        public CarVO build() {
             return new CarVO(this);
         }
 
