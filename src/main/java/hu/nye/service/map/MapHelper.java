@@ -11,11 +11,29 @@ import java.util.List;
  * Contains static methods for manipulating maps.
  */
 public class MapHelper {
+
+    /**
+     * Makes a copy of a map with a new memory address.
+     */
+    public static int[][] deepCopy(int[][] map, int numberOfRows, int numberOfColumns) {
+        int[][] copy = new int[numberOfRows][];
+
+        for (int i = 0; i < numberOfRows; i++) {
+            copy[i] = new int[numberOfColumns];
+
+            for (int j = 0; j < numberOfColumns; j++) {
+                copy[i][j] = map[i][j];
+            }
+        }
+
+        return copy;
+    }
+
     /**
      * Updates MapVO's map to include cars.
      */
     public static void bakeMap(MapVO map) {
-        int[][] newMap = map.getMap();
+        int[][] newMap = deepCopy(map.getStaticMap(), map.getNumberOfRows(), map.getNumberOfColumns());
         for (CarVO c: map.getCarList()) {
             int[][] occupiedSpaces = c.getOccupiedSpaces();
 
@@ -30,7 +48,6 @@ public class MapHelper {
      * Returns true if there are overlapping cars on the map, returns false otherwise.
      */
     public static boolean doCarsOverlap(MapVO map) {
-
         List<int[]> occupiedSpaces = new ArrayList<>();
 
         for (CarVO c : map.getCarList()) {
@@ -50,5 +67,17 @@ public class MapHelper {
         }
 
         return false;
+    }
+
+    public static CarVO getCar(MapVO map, int posR, int posC) {
+
+        for (CarVO c : map.getCarList()) {
+            if (posR >= c.getPosR() && posR <= c.getEndPosR()
+            && posC >= c.getPosC() && posC <= c.getEndPosC()) {
+                return c;
+            }
+        }
+
+        return null;
     }
 }

@@ -1,8 +1,8 @@
 package hu.nye.model;
 
 public class CarVO {
-    private int posX;
-    private int posY;
+    private int posR;
+    private int posC;
     private final int length;
     private final boolean vertical;
     /**
@@ -13,27 +13,27 @@ public class CarVO {
     private final int type;
 
     public CarVO(Builder builder) {
-        this.posX = builder.posX;
-        this.posY = builder.posY;
+        this.posR = builder.posR;
+        this.posC = builder.posC;
         this.length = builder.length;
         this.vertical = builder.vertical;
         this.type = builder.type;
     }
 
-    public int getPosX() {
-        return posX;
+    public int getPosR() {
+        return posR;
     }
 
-    public void setPosX(int posX) {
-        this.posX = posX;
+    public void setPosR(int posR) {
+        this.posR = posR;
     }
 
-    public int getPosY() {
-        return posY;
+    public int getPosC() {
+        return posC;
     }
 
-    public void setPosY(int posY) {
-        this.posY = posY;
+    public void setPosC(int posC) {
+        this.posC = posC;
     }
 
     public int getLength() {
@@ -48,8 +48,8 @@ public class CarVO {
         int[][] result = new int[length][2];
 
         for (int i = 0; i < length; i++) {
-            result[i][0] = posX + (vertical ? 1 : 0) * i;
-            result[i][1] = posY + (vertical ? 0 : 1) * i;
+            result[i][0] = posR + (vertical ? 1 : 0) * i;
+            result[i][1] = posC + (vertical ? 0 : 1) * i;
         }
 
         return result;
@@ -69,25 +69,44 @@ public class CarVO {
         return MapTileIDs.EMPTY;
     }
 
+    public int getEndPosR() {
+        return posR + (vertical ? 1 : 0) * (length - 1);
+    }
+
+    public int getEndPosC() {
+        return posC + (vertical ? 0 : 1) * (length - 1);
+    }
+
+    @Override
+    public String toString() {
+        return "CarVO{" +
+                "posR=" + posR +
+                ", posC=" + posC +
+                ", length=" + length +
+                ", vertical=" + vertical +
+                ", type=" + type +
+                '}';
+    }
+
     public static Builder builder() {
         return new Builder();
     }
 
     public static final class Builder {
-        private int posX;
-        private int posY;
+        private int posR;
+        private int posC;
         private int length;
         private boolean vertical;
         private int type;
 
 
-        public Builder withPosX(int posX) {
-            this.posX = posX;
+        public Builder withPosR(int posR) {
+            this.posR = posR;
             return this;
         }
 
-        public Builder withPosY(int posY) {
-            this.posY = posY;
+        public Builder withPosC(int posC) {
+            this.posC = posC;
             return this;
         }
 

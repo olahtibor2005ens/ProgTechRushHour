@@ -32,8 +32,8 @@ public class MapReader {
                 for (int i = 0; i < line1Split.length; i++) {
                     if (line1Split[i].equals("H")) {
                         carList.add(new CarVO(CarVO.builder()
-                                .withPosX(rowIndex)
-                                .withPosY(i)
+                                .withPosR(rowIndex)
+                                .withPosC(i)
                                 .withVertical(false)
                                 .withLength(Integer.parseInt(line1Split[i + 1]))
                                 .withType(1))
@@ -42,8 +42,8 @@ public class MapReader {
                     } else if (line1Split[i].equals("V")) {
                         String[] line2Split = line2.split(" ");
                         carList.add(new CarVO(CarVO.builder()
-                                .withPosX(rowIndex)
-                                .withPosY(i)
+                                .withPosR(rowIndex)
+                                .withPosC(i)
                                 .withVertical(true)
                                 .withLength(Integer.parseInt(line2Split[i]))
                                 .withType(1))
@@ -51,8 +51,8 @@ public class MapReader {
                         line2Split[i] = String.valueOf(MapTileIDs.EMPTY.getId());
                     } else if (line1Split[i].equals("P")) {
                         carList.add(new CarVO(CarVO.builder()
-                                .withPosX(rowIndex)
-                                .withPosY(i)
+                                .withPosR(rowIndex)
+                                .withPosC(i)
                                 .withVertical(false)
                                 .withLength(Integer.parseInt(line1Split[i + 1]))
                                 .withType(2))
@@ -60,8 +60,8 @@ public class MapReader {
                         line1Split[i + 1] = String.valueOf(MapTileIDs.EMPTY.getId());
                     } else if (line1Split[i].equals("A")) {
                         carList.add(new CarVO(CarVO.builder()
-                                .withPosX(rowIndex)
-                                .withPosY(i)
+                                .withPosR(rowIndex)
+                                .withPosC(i)
                                 .withVertical(false)
                                 .withLength(Integer.parseInt(line1Split[i + 1]))
                                 .withType(3))

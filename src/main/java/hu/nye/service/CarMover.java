@@ -1,61 +1,71 @@
 package hu.nye.service;
 
 
-import hu.nye.config.GameConfig;
-import hu.nye.model.MapTileIDs;
+import hu.nye.model.CarVO;
+import hu.nye.model.MapVO;
+import hu.nye.service.map.MapHelper;
 
-import java.util.ArrayList;
-import java.util.List;
 
 
 public class CarMover {
-    /**
-     * Checks if tile at given coordinates is a car.
-     */
-    public static boolean isCar(int[][] map, int x, int y) {
-        int selectedTile = map[x][y];
-        MapTileIDs[] cars = MapTileIDs.getCars();
-        List<Integer> listOfCarIds = new ArrayList<>();
-
-        for (MapTileIDs m : cars) {
-            listOfCarIds.add(m.getId());
-        }
-
-        return listOfCarIds.contains(selectedTile);
-    }
-
 
     /**
      *  Checks is selected path is blocked, is diagonal, or the wrong direction
      */
-    public static boolean validMove(int[][] map, int startX, int startY, int endX, int endY) {
-        boolean vertical = false;
-        GameConfig config = GameConfig.getInstance();
+    public static boolean validMove(MapVO map, int startR, int startC, int endR, int endC) {
 
-        if (map[startX][startY] == MapTileIDs.VERTICAL.getId()) {
-            vertical = true;
+        CarVO selectedCar = MapHelper.getCar(map, startR, startC);
+
+        if (selectedCar == null) {
+            System.err.println("No car selected!");
+            return false;
+            //TODO: throw error
+            //LOG
         }
 
         if (
-                (!vertical && startX != endX) ||
-                (vertical && startY != endY)
+                (!selectedCar.isVertical() && startR != endR) ||
+                (selectedCar.isVertical() && startC != endC)
         ) {
             System.err.println("Trying to move to invalid spot!");
             return false;
             //TODO: throw error
+            //LOG
         }
 
-        if (vertical) {
-            boolean stillSelecteingCar = true;
-            for (int i = startX; i < config.getNumberOfRows(); i++) {
-                if (stillSelecteingCar && map[i][startY] != MapTileIDs.VERTICAL.getId()) {
-                    stillSelecteingCar = false;
+        if (!selectedCar.isVertical()) {
+            for (int i = Math.min(selectedCar.getPosC(), endC);
+                 i <= Math.max(selectedCar.getPosC(), endC); i++) {
+                if (MapHelper.getCar(map, startR, i) != null && MapHelper.getCar(map, startR, i) != selectedCar) {
+                    System.err.printf("Path blocked at: (%d;%d)\n", startR, i);
+                    return false;
+                    //TODO: throw error
+                    //LOG
+                }
+            }
+        } else {
+            for (int i = Math.min(selectedCar.getPosR(), endR);
+                 i <= Math.max(selectedCar.getPosR(), endR); i++) {
+                if (MapHelper.getCar(map, i, startC) != null && MapHelper.getCar(map, i, startC) != selectedCar) {
+                    System.err.printf("Path blocked at: (%d;%d)\n", i, startC);
+                    return false;
+                    //TODO: throw error
+                    //LOG
                 }
             }
         }
-
-
         return true;
+    }
 
+    public static void moveCar(MapVO map, int startR, int startC, int endR, int endC) {
+        if (validMove(map, startR, startC, endR, endC)) {
+            CarVO selectedCar = MapHelper.getCar(map, startR, startC);
+
+            assert selectedCar != null;
+            selectedCar.setPosC(endC);
+            selectedCar.setPosR(endR);
+
+            MapHelper.bakeMap(map);
+        }
     }
 }

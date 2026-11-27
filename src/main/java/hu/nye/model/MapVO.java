@@ -1,33 +1,25 @@
 package hu.nye.model;
 
+import hu.nye.service.map.MapHelper;
+
 import java.util.List;
 
 public final class MapVO {
     private final int numberOfColumns;
     private final int numberOfRows;
     private final int[][] map;
+    private final int[][] staticMap;
     List<CarVO> carList;
 
     public MapVO(Builder builder) {
         this.numberOfRows = builder.numberOfRows;
         this.numberOfColumns = builder.numberOfColumns;
-        this.map = deepCopy(builder.map);
+        this.map = MapHelper.deepCopy(builder.map, numberOfRows, numberOfColumns);
+        this.staticMap = MapHelper.deepCopy(builder.map, numberOfRows, numberOfColumns);
         this.carList = builder.carList;
     }
 
-    public int[][] deepCopy(int[][] map) {
-        int[][] copy = new int[numberOfRows][];
 
-        for (int i = 0; i < numberOfRows; i++) {
-            copy[i] = new int[numberOfColumns];
-
-            for (int j = 0; j < numberOfColumns; j++) {
-                copy[i][j] = map[i][j];
-            }
-        }
-
-        return copy;
-    }
 
     public int getNumberOfRows() {
         return numberOfRows;
@@ -38,10 +30,11 @@ public final class MapVO {
     }
 
     public int[][] getMap() {
-        return deepCopy(map);
+        return MapHelper.deepCopy(map, numberOfRows, numberOfColumns);
     }
 
     public void setMap(int[][] map) {
+
         for (int i = 0; i < numberOfColumns; i++) {
             for (int j = 0; j < numberOfRows; j++) {
                 this.map[i][j] = map[i][j];
@@ -54,11 +47,13 @@ public final class MapVO {
         return carList;
     }
 
+    public int[][] getStaticMap() {
+        return staticMap;
+    }
+
     public static Builder builder() {
         return new Builder();
     }
-
-
 
     public static final class Builder {
         private int numberOfColumns;
