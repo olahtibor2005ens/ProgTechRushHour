@@ -12,8 +12,9 @@ public class Main {
 
         System.out.println(MapPrinter.printMap(map1.getMap()));
 
-        CarMover.moveCar(map1, 5,3, 4, 3);
+        CarMover.moveCar(map1, 5, 3, 4, 3);
 
         System.out.println(MapPrinter.printMap(map1.getMap()));
+
     }
 }
