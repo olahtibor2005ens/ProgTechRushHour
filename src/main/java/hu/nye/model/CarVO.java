@@ -1,6 +1,12 @@
 package hu.nye.model;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 public class CarVO {
+
+    private static final Logger LOGGER = LoggerFactory.getLogger(CarVO.class.getName());
+
     private int posR;
     private int posC;
     private final int length;
@@ -65,7 +71,7 @@ public class CarVO {
         } else if (type == 3) {
             return MapTileIDs.AI;
         }
-        //LOG
+        LOGGER.warn("Invalid MapTileID for Car object: ", this);
         return MapTileIDs.EMPTY;
     }
 

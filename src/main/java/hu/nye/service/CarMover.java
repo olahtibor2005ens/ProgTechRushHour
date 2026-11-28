@@ -4,10 +4,13 @@ package hu.nye.service;
 import hu.nye.model.CarVO;
 import hu.nye.model.MapVO;
 import hu.nye.service.map.MapHelper;
-
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 
 public class CarMover {
+
+    private static final Logger LOGGER = LoggerFactory.getLogger(CarMover.class.getName());
 
     /**
      *  Checks is selected path is blocked, is diagonal, or the wrong direction
@@ -18,9 +21,8 @@ public class CarMover {
 
         if (selectedCar == null) {
             System.err.println("No car selected!");
+            LOGGER.info("Attempted to select empty tile");
             return false;
-            //TODO: throw error
-            //LOG
         }
 
         if (
@@ -28,9 +30,8 @@ public class CarMover {
                 (selectedCar.isVertical() && startC != endC)
         ) {
             System.err.println("Trying to move to invalid spot!");
+            LOGGER.info("Attempted to move in incorrect direction");
             return false;
-            //TODO: throw error
-            //LOG
         }
 
         if (!selectedCar.isVertical()) {
@@ -38,19 +39,16 @@ public class CarMover {
                  i <= Math.max(selectedCar.getPosC(), endC); i++) {
                 if (MapHelper.getCar(map, startR, i) != null && MapHelper.getCar(map, startR, i) != selectedCar) {
                     System.err.printf("Path blocked at: (%d;%d)\n", startR, i);
+                    LOGGER.info("Path blocked at: ({};{})\n", startR, i);
                     return false;
-                    //TODO: throw error
-                    //LOG
                 }
             }
         } else {
             for (int i = Math.min(selectedCar.getPosR(), endR);
                  i <= Math.max(selectedCar.getPosR(), endR); i++) {
                 if (MapHelper.getCar(map, i, startC) != null && MapHelper.getCar(map, i, startC) != selectedCar) {
-                    System.err.printf("Path blocked at: (%d;%d)\n", i, startC);
+                    LOGGER.info("Path blocked at: ({};{})\n", i, startC);
                     return false;
-                    //TODO: throw error
-                    //LOG
                 }
             }
         }

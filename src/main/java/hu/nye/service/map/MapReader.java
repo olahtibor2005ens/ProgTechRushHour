@@ -3,6 +3,9 @@ package hu.nye.service.map;
 import hu.nye.model.CarVO;
 import hu.nye.model.MapTileIDs;
 import hu.nye.model.MapVO;
+import hu.nye.service.exceptions.MapFileContainsOverlappingCarsException;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -12,6 +15,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class MapReader {
+
+    private static final Logger LOGGER = LoggerFactory.getLogger(MapReader.class.getName());
+
     public static MapVO readMap(String path) {
         try {
             InputStream file = MapReader.class.getClassLoader().getResourceAsStream(path);
@@ -86,18 +92,20 @@ public class MapReader {
             );
 
             if (MapHelper.doCarsOverlap(result)) {
-                //TODO implement exception for this
-                throw new Exception();
+                LOGGER.error("Map file {} contains cars that overlap!", path);
+                throw new MapFileContainsOverlappingCarsException("Invalid File! (Contains overlapping cars!)");
             }
 
             MapHelper.bakeMap(result);
 
             return result;
         } catch (IOException | NullPointerException e) {
-            System.err.println("File not found!");
+            LOGGER.error("Map file {} does not exist!", path);
+            System.err.println("File not found! (Loading default map!)");
             return MapReader.readMap("testMap.txt");
         } catch (Exception e) {
-            System.err.println("Invalid File!");
+            LOGGER.error("Map file {} is invalid!", path);
+            System.err.println("Invalid File! (Loading default map!)");
             return MapReader.readMap("testMap.txt");
         }
     }
