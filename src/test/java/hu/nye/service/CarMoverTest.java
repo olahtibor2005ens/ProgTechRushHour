@@ -22,28 +22,29 @@ public class CarMoverTest {
 
     @Test
     void testMoveValidatorSelectEmptyTile() {
-        boolean result = CarMover.validMove(mapObject, 1,1,1,1);
+        boolean result = CarMover.validMove(mapObject, 1,1,1);
 
         assertFalse(result);
     }
 
-    @Test
-    void testMoveValidatorMoveCarInInvalidDirection() {
-        boolean result = CarMover.validMove(mapObject, 1,6,1,1);
-
-        assertFalse(result);
-    }
 
     @Test
     void testMoveValidatorMoveCarBlocked() {
-        boolean result = CarMover.validMove(mapObject, 1,6,5,6);
+        boolean result = CarMover.validMove(mapObject, 5,3,-2);
+
+        assertFalse(result);
+    }
+
+    @Test
+    void testMoveValidatorMoveCarOutOfBounds() {
+        boolean result = CarMover.validMove(mapObject, 8,8,2);
 
         assertFalse(result);
     }
 
     @Test
     void testMoveValidatorValidMove() {
-        boolean result = CarMover.validMove(mapObject, 1,8,5,8);
+        boolean result = CarMover.validMove(mapObject, 4,5,-2);
 
         assertTrue(result);
     }
@@ -53,7 +54,7 @@ public class CarMoverTest {
         int[][] beforeMap = MapHelper.deepCopy(mapObject.getMap(),
                 mapObject.getNumberOfRows(), mapObject.getNumberOfColumns());
         
-        CarMover.moveCar(mapObject, 1,6,5,6);
+        CarMover.moveCar(mapObject, 5,3,-2);
 
         int[][] afterMap = MapHelper.deepCopy(mapObject.getMap(),
                 mapObject.getNumberOfRows(), mapObject.getNumberOfColumns());
@@ -66,7 +67,7 @@ public class CarMoverTest {
         int[][] beforeMap = MapHelper.deepCopy(mapObject.getMap(),
                 mapObject.getNumberOfRows(), mapObject.getNumberOfColumns());
 
-        CarMover.moveCar(mapObject, 1,8,5,8);
+        CarMover.moveCar(mapObject, 4,5,-2);
 
         int[][] afterMap = MapHelper.deepCopy(mapObject.getMap(),
                 mapObject.getNumberOfRows(), mapObject.getNumberOfColumns());

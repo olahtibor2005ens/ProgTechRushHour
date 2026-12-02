@@ -71,6 +71,10 @@ public class MapHelper {
 
     public static CarVO getCar(MapVO map, int posR, int posC) {
 
+        if (posR < 0 || posR >= map.getNumberOfRows() || posC < 0 || posC >= map.getNumberOfColumns()) {
+            return null;
+        }
+
         for (CarVO c : map.getCarList()) {
             if (posR >= c.getPosR() && posR <= c.getEndPosR()
             && posC >= c.getPosC() && posC <= c.getEndPosC()) {

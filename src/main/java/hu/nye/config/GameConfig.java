@@ -8,6 +8,9 @@ public final class GameConfig {
     private final int numberOfRows = 10;
     private final int numberOfColumns = 10;
 
+    private final String WRONG_MOVE_ANSI = "\u001B[31m";
+    private final String RESET_ANSI = "\u001B[0m";
+
     private GameConfig() { }
 
     public static GameConfig getInstance() {
@@ -22,4 +25,11 @@ public final class GameConfig {
         return numberOfColumns;
     }
 
+    public String getWrongColorCode() {
+        return WRONG_MOVE_ANSI;
+    }
+
+    public String getResetColorCode() {
+        return RESET_ANSI;
+    }
 }
