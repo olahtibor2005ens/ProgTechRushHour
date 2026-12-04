@@ -17,56 +17,74 @@ public class CarMover {
     /**
      *  Checks is selected path is blocked, is diagonal, or the wrong direction
      */
-    public static boolean validMove(MapVO map, int startR, int startC, int distance) {
+    public static boolean validMove(MapVO map, int startR, int startC, int distance, boolean isAI) {
 
         CarVO selectedCar = MapHelper.getCar(map, startR, startC);
 
+        if (distance == 0) {
+            if (!isAI) System.out.println(CONFIG.getWrongColorCode() + "Distance cannot be 0!" + CONFIG.getResetColorCode());
+            LOGGER.info("{} attempted to idle", (isAI) ? "AI" : "Player");
+            return false;
+        }
+
         if (selectedCar == null) {
-            System.out.println("No car selected!");
-            LOGGER.info("Attempted to select empty tile");
+            if (!isAI) System.out.println(CONFIG.getWrongColorCode() + "No car selected!" + CONFIG.getResetColorCode());
+            LOGGER.info("{} attempted to select empty tile", (isAI) ? "AI" : "Player");
+            return false;
+        }
+
+        if ((selectedCar.getType() == 2 && isAI) || (selectedCar.getType() == 3 && !isAI)){
+            if (!isAI) System.out.println(CONFIG.getWrongColorCode() +
+                    "Cannot move the opponent's car!"
+                    + CONFIG.getResetColorCode());
+            LOGGER.info("{} attempted to move the opponent's car", (isAI) ? "AI" : "Player");
             return false;
         }
 
 
         if (!selectedCar.isVertical()) {
 
-            if (selectedCar.getPosC() + distance < 0 ||
-                    selectedCar.getPosC() + distance >= map.getNumberOfColumns() - 1) {
-                System.out.println(CONFIG.getWrongColorCode() +
+            int endC = (distance > 0) ? selectedCar.getEndPosC() + distance : selectedCar.getPosC() + distance;
+
+            if (endC < 1 ||
+                    endC >= map.getNumberOfColumns() - 1) {
+                if (!isAI) System.out.println(CONFIG.getWrongColorCode() +
                         "Attempted to move car out of bounds!"
                         + CONFIG.getResetColorCode());
-                LOGGER.info("Attempted to move car out of bounds!");
+                LOGGER.info("{} attempted to move car out of bounds!", (isAI) ? "AI" : "Player");
                 return false;
             }
 
-            int endC = selectedCar.getPosC() + distance;
+
             for (int i = Math.min(selectedCar.getPosC(), endC);
                  i <= Math.max(selectedCar.getPosC(), endC); i++) {
                 if (MapHelper.getCar(map, startR, i) != null && MapHelper.getCar(map, startR, i) != selectedCar) {
-                    System.out.printf("%sPath blocked at: (%d;%d)%s\n",
+                    if (!isAI) System.out.printf("%sPath blocked at: (%d;%d)%s\n",
                             CONFIG.getWrongColorCode(), startR, i, CONFIG.getResetColorCode());
-                    LOGGER.info("Path blocked at: ({};{})\n", startR, i);
+                    LOGGER.info("{} path blocked at: ({};{})", (isAI) ? "AI's" : "Player's", startR, i);
                     return false;
                 }
             }
         } else {
 
-            if (selectedCar.getPosR() + distance < 0 ||
-                    selectedCar.getPosR() + distance >= map.getNumberOfRows() - 1) {
-                System.out.println(CONFIG.getWrongColorCode() +
+            int endR = (distance > 0) ? selectedCar.getEndPosR() + distance : selectedCar.getPosR() + distance;
+
+            if (endR < 1 ||
+                    endR >= map.getNumberOfRows() - 1) {
+                if (!isAI) System.out.println(CONFIG.getWrongColorCode() +
                         "Attempted to move car out of bounds!"
                         + CONFIG.getResetColorCode());
-                LOGGER.info("Attempted to move car out of bounds!");
+                LOGGER.info("{} attempted to move car out of bounds!", (isAI) ? "AI" : "Player");
                 return false;
             }
 
-            int endR = selectedCar.getPosR() + distance;
+
             for (int i = Math.min(selectedCar.getPosR(), endR);
                  i <= Math.max(selectedCar.getPosR(), endR); i++) {
                 if (MapHelper.getCar(map, i, startC) != null && MapHelper.getCar(map, i, startC) != selectedCar) {
-                    System.out.printf("%sPath blocked at: (%d;%d)%s\n",
+                    if (!isAI) System.out.printf("%sPath blocked at: (%d;%d)%s\n",
                             CONFIG.getWrongColorCode(), i, startC, CONFIG.getResetColorCode());
-                    LOGGER.info("Path blocked at: ({};{})\n", i, startC);
+                    LOGGER.info("{} path blocked at: ({};{})", (isAI) ? "AI's" : "Player's", i, startC);
                     return false;
                 }
             }
@@ -74,8 +92,9 @@ public class CarMover {
         return true;
     }
 
-    public static void moveCar(MapVO map, int startR, int startC, int distance) {
-        if (validMove(map, startR, startC, distance)) {
+    public static boolean moveCar(MapVO map, int startR, int startC, int distance, boolean isAI) {
+        boolean isValidMove = validMove(map, startR, startC, distance, isAI);
+        if (isValidMove) {
             CarVO selectedCar = MapHelper.getCar(map, startR, startC);
 
             assert selectedCar != null;
@@ -87,5 +106,7 @@ public class CarMover {
 
             MapHelper.bakeMap(map);
         }
+
+        return isValidMove;
     }
 }

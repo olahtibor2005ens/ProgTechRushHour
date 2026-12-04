@@ -83,6 +83,10 @@ public class CarVO {
         return posC + (vertical ? 0 : 1) * (length - 1);
     }
 
+    public int getType() {
+        return type;
+    }
+
     @Override
     public String toString() {
         return "CarVO{" +
