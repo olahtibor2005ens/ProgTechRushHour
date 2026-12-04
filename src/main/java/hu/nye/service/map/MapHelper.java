@@ -6,6 +6,7 @@ import hu.nye.model.MapVO;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Contains static methods for manipulating maps.
@@ -69,6 +70,9 @@ public class MapHelper {
         return false;
     }
 
+    /**
+     *  Returns CarVO object at given position
+     */
     public static CarVO getCar(MapVO map, int posR, int posC) {
 
         if (posR < 0 || posR >= map.getNumberOfRows() || posC < 0 || posC >= map.getNumberOfColumns()) {
@@ -85,4 +89,23 @@ public class MapHelper {
         return null;
     }
 
+    /**
+     *  Checks if either the player or the AI has won.
+     *  1 - Player win
+     *  0 - No win
+     *  -1 - AI win
+     */
+    public static int checkWin(MapVO map) {
+        int result = 0;
+
+        for (CarVO c: map.getCarList()) {
+            if(c.getType() == 2 && c.getEndPosC() == map.getNumberOfColumns()-2) {
+                result = 1;
+            } else if (c.getType() == 3 && c.getEndPosC() == map.getNumberOfColumns()-2) {
+                result = -1;
+            }
+        }
+
+        return result;
+    }
 }

@@ -83,6 +83,11 @@ public class CarVO {
         return posC + (vertical ? 0 : 1) * (length - 1);
     }
 
+    /**
+     *  1 - Neutral
+     *  2 - Player
+     *  3 - AI
+     */
     public int getType() {
         return type;
     }

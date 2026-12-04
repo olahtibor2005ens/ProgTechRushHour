@@ -1,9 +1,9 @@
 package hu.nye.game;
 
 import hu.nye.config.GameConfig;
-import hu.nye.model.CarVO;
 import hu.nye.model.MapVO;
 import hu.nye.service.CarMover;
+import hu.nye.service.map.MapHelper;
 import hu.nye.service.map.MapPrinter;
 import hu.nye.service.map.MapReader;
 import org.slf4j.Logger;
@@ -29,6 +29,8 @@ public class GameLoop {
         map = MapReader.readMap(input);
     }
 
+
+
     public void start() {
         loadMap();
         GameConfig CONFIG = GameConfig.getInstance();
@@ -43,9 +45,8 @@ public class GameLoop {
             String wrongCommand = CONFIG.getWrongColorCode() + "Invalid command!" + CONFIG.getResetColorCode();
             boolean playerTookTurn = false;
             try {
-                int trueInput = Integer.parseInt(input);
-                switch (trueInput) {
-                    case 1:
+                switch (input) {
+                    case "1": // Move Command
                         System.out.println("Enter move command! (ROW COLUMN DISTANCE)");
                         input = sc.nextLine();
                         String[] split = input.split(" ");
@@ -61,7 +62,7 @@ public class GameLoop {
                             System.out.println(wrongCommand);
                         }
                         break;
-                    case 2:
+                    case "2": //Load Map Command
                         System.out.println("This will end the current game!");
                         System.out.println("Are you sure you want to continue? (Y/N)");
                         input = String.valueOf(sc.next().charAt(0));
@@ -70,7 +71,7 @@ public class GameLoop {
                             loadMap();
                         }
                         break;
-                    case 3:
+                    case "3": //Exit Command
                         System.out.println("This will end the current game!");
                         System.out.println("Are you sure you want to continue? (Y/N)");
                         input = String.valueOf(sc.next().charAt(0));
@@ -86,6 +87,15 @@ public class GameLoop {
             } catch (NumberFormatException e) {
                 System.out.println(wrongCommand);
             }
+
+            if (MapHelper.checkWin(map) == 1) {
+                System.out.println(MapPrinter.printMap(map.getMap()));
+                System.out.println("Congratulations you won!");
+                isRunning = false;
+                System.exit(0);
+            }
+
+            //AI Turn
 
             if (playerTookTurn) {
                 Random r = new Random();
@@ -103,6 +113,13 @@ public class GameLoop {
                     LOGGER.info("AI Movement Attempt: {} {} {}", col, row, dist);
                 }
 
+            }
+
+            if (MapHelper.checkWin(map) == -1) {
+                System.out.println(MapPrinter.printMap(map.getMap()));
+                System.out.println("Too bad, you lost! Try again next time!");
+                isRunning = false;
+                System.exit(0);
             }
 
         }
