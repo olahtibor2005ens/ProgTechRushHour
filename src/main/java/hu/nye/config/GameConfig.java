@@ -11,6 +11,8 @@ public final class GameConfig {
     private final String WRONG_MOVE_ANSI = "\u001B[31m";
     private final String RESET_ANSI = "\u001B[0m";
 
+    private final int characterOffset = 9;
+
     private GameConfig() { }
 
     public static GameConfig getInstance() {
@@ -31,5 +33,9 @@ public final class GameConfig {
 
     public String getResetColorCode() {
         return RESET_ANSI;
+    }
+
+    public int getCharacterOffset() {
+        return characterOffset;
     }
 }

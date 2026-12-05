@@ -17,6 +17,7 @@ public class GameLoop {
     private boolean isRunning = true;
     private MapVO map;
     private Scanner sc;
+    private String name;
     private static final Logger LOGGER = LoggerFactory.getLogger(GameLoop.class.getName());
 
     public GameLoop() {
@@ -24,6 +25,8 @@ public class GameLoop {
     }
 
     private void loadMap() {
+        System.out.println("Enter your name!");
+        name = sc.nextLine();
         System.out.println("Enter map file path!");
         String input = sc.nextLine();
         map = MapReader.readMap(input);
@@ -39,7 +42,7 @@ public class GameLoop {
 
             System.out.println(MapPrinter.printMap(map.getMap()));
             System.out.println("What would you like to do?");
-            System.out.println("(1) Move a car | (2) Load a new map | (3) Exit");
+            System.out.println("(1) Move a car | (2) New Game | (3) Exit");
             String input = String.valueOf(sc.next().charAt(0));
             sc.nextLine();
             String wrongCommand = CONFIG.getWrongColorCode() + "Invalid command!" + CONFIG.getResetColorCode();
@@ -52,7 +55,7 @@ public class GameLoop {
                         String[] split = input.split(" ");
                         if (split.length == 3) {
                             int row = Integer.parseInt(split[0]);
-                            int col = Integer.parseInt(split[1]);
+                            int col = Character.getNumericValue(split[1].charAt(0)) - CONFIG.getCharacterOffset();
                             int dist = Integer.parseInt(split[2]);
 
                             if (CarMover.moveCar(map, row, col, dist, false)) {
@@ -90,7 +93,7 @@ public class GameLoop {
 
             if (MapHelper.checkWin(map) == 1) {
                 System.out.println(MapPrinter.printMap(map.getMap()));
-                System.out.println("Congratulations you won!");
+                System.out.println("Congratulations, "+ name + ", you won!");
                 isRunning = false;
                 System.exit(0);
             }
