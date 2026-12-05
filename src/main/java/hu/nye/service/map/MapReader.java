@@ -1,5 +1,6 @@
 package hu.nye.service.map;
 
+import hu.nye.config.GameConfig;
 import hu.nye.model.CarVO;
 import hu.nye.model.MapTileIDs;
 import hu.nye.model.MapVO;
@@ -18,95 +19,108 @@ public class MapReader {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(MapReader.class.getName());
 
+    private static final GameConfig CONFIG = GameConfig.getInstance();
+
     public static MapVO readMap(String path) {
         try {
             InputStream file = MapReader.class.getClassLoader().getResourceAsStream(path);
             BufferedReader br = new BufferedReader(new InputStreamReader(file));
-            String size = br.readLine();
-            String[] sizeSplit = size.split("x");
-            int numberOfRows = Integer.parseInt(sizeSplit[0]);
-            int numberOfColumns = Integer.parseInt(sizeSplit[1]);
+            String line = null;
 
-            int[][] map = new int[numberOfRows][numberOfColumns];
-            List<CarVO> carList = new ArrayList<>();
+            List<String> lines = new ArrayList<>();
 
-            String line1 = br.readLine();
-            String line2 = br.readLine();
-            int rowIndex = 0;
-            while (line1 != null) {
-                String[] line1Split = line1.split(" ");
-                for (int i = 0; i < line1Split.length; i++) {
-                    if (line1Split[i].equals("H")) {
-                        carList.add(new CarVO(CarVO.builder()
-                                .withPosR(rowIndex)
-                                .withPosC(i)
-                                .withVertical(false)
-                                .withLength(Integer.parseInt(line1Split[i + 1]))
-                                .withType(1))
-                        );
-                        line1Split[i + 1] = String.valueOf(MapTileIDs.EMPTY.getId());
-                    } else if (line1Split[i].equals("V")) {
-                        String[] line2Split = line2.split(" ");
-                        carList.add(new CarVO(CarVO.builder()
-                                .withPosR(rowIndex)
-                                .withPosC(i)
-                                .withVertical(true)
-                                .withLength(Integer.parseInt(line2Split[i]))
-                                .withType(1))
-                        );
-                        line2Split[i] = String.valueOf(MapTileIDs.EMPTY.getId());
-                    } else if (line1Split[i].equals("P")) {
-                        carList.add(new CarVO(CarVO.builder()
-                                .withPosR(rowIndex)
-                                .withPosC(i)
-                                .withVertical(false)
-                                .withLength(Integer.parseInt(line1Split[i + 1]))
-                                .withType(2))
-                        );
-                        line1Split[i + 1] = String.valueOf(MapTileIDs.EMPTY.getId());
-                    } else if (line1Split[i].equals("A")) {
-                        carList.add(new CarVO(CarVO.builder()
-                                .withPosR(rowIndex)
-                                .withPosC(i)
-                                .withVertical(false)
-                                .withLength(Integer.parseInt(line1Split[i + 1]))
-                                .withType(3))
-                        );
-                        line1Split[i + 1] = String.valueOf(MapTileIDs.EMPTY.getId());
-                    } else if (line1Split[i].equals("E")) {
-                        map[rowIndex][i] = MapTileIDs.EXIT.getId();
-                    } else if (Integer.parseInt(line1Split[i]) <= 1) {
-                        map[rowIndex][i] = Integer.parseInt(line1Split[i]);
-                    }
-                }
-                rowIndex++;
-                line1 = line2;
-                line2 = br.readLine();
+            while ((line = br.readLine()) != null) {
+                lines.add(line);
             }
 
-            MapVO result = new MapVO(MapVO.builder()
-                    .withNumberOfColumns(numberOfColumns)
-                    .withNumberOfRows(numberOfRows)
-                    .withMap(map)
-                    .withCarList(carList)
-            );
+            return constructMap(lines, path);
 
-            if (MapHelper.doCarsOverlap(result)) {
-                LOGGER.error("Map file {} contains cars that overlap!", path);
-                throw new MapFileContainsOverlappingCarsException("Invalid File! (Contains overlapping cars!)");
-            }
-
-            MapHelper.bakeMap(result);
-
-            return result;
         } catch (IOException | NullPointerException e) {
             LOGGER.error("Map file {} does not exist!", path);
-            System.err.println("File not found! (Loading default map!)");
-            return MapReader.readMap("testMap.txt");
+            System.out.println(CONFIG.getWrongColorCode() +
+                    "File not found! (Loading default map!)" +
+                    CONFIG.getResetColorCode());
+            return constructMap(CONFIG.getDefaultMap(), "If you see this something went horribly wrong.");
         } catch (Exception e) {
             LOGGER.error("Map file {} is invalid!", path);
-            System.err.println("Invalid File! (Loading default map!)");
-            return MapReader.readMap("testMap.txt");
+            System.out.println(CONFIG.getWrongColorCode() +
+                    "Invalid File! (Loading default map!)" +
+                    CONFIG.getResetColorCode());
+            return constructMap(CONFIG.getDefaultMap(), "If you see this something went horribly wrong.");
         }
+    }
+
+    private static MapVO constructMap(List<String> inputMap, String path) {
+        String[] sizeSplit = inputMap.getFirst().split("x");
+        int numberOfRows = Integer.parseInt(sizeSplit[0]);
+        int numberOfColumns = Integer.parseInt(sizeSplit[1]);
+
+        int[][] map = new int[numberOfRows][numberOfColumns];
+        List<CarVO> carList = new ArrayList<>();
+        for (int i = 1; i < inputMap.size(); i++) {
+            String currentLine = inputMap.get(i);
+            String nextLine = (i + 1 == inputMap.size()) ? null : inputMap.get(i + 1);
+            String[] currentLineSplit = currentLine.split(" ");
+            for (int j = 0; j < currentLineSplit.length; j++) {
+                if (currentLineSplit[j].equals("H")) {
+                    carList.add(new CarVO(CarVO.builder()
+                            .withPosR(i - 1)
+                            .withPosC(j)
+                            .withVertical(false)
+                            .withLength(Integer.parseInt(currentLineSplit[j + 1]))
+                            .withType(1))
+                    );
+                    currentLineSplit[j + 1] = String.valueOf(MapTileIDs.EMPTY.getId());
+                } else if (currentLineSplit[j].equals("V")) {
+                    String[] nextLineSplit = nextLine.split(" ");
+                    carList.add(new CarVO(CarVO.builder()
+                            .withPosR(i - 1)
+                            .withPosC(j)
+                            .withVertical(true)
+                            .withLength(Integer.parseInt(nextLineSplit[j]))
+                            .withType(1))
+                    );
+                    nextLineSplit[j] = String.valueOf(MapTileIDs.EMPTY.getId());
+                } else if (currentLineSplit[j].equals("P")) {
+                    carList.add(new CarVO(CarVO.builder()
+                            .withPosR(i - 1)
+                            .withPosC(j)
+                            .withVertical(false)
+                            .withLength(Integer.parseInt(currentLineSplit[j + 1]))
+                            .withType(2))
+                    );
+                    currentLineSplit[j + 1] = String.valueOf(MapTileIDs.EMPTY.getId());
+                } else if (currentLineSplit[j].equals("A")) {
+                    carList.add(new CarVO(CarVO.builder()
+                            .withPosR(i - 1)
+                            .withPosC(j)
+                            .withVertical(false)
+                            .withLength(Integer.parseInt(currentLineSplit[j + 1]))
+                            .withType(3))
+                    );
+                    currentLineSplit[j + 1] = String.valueOf(MapTileIDs.EMPTY.getId());
+                } else if (currentLineSplit[j].equals("E")) {
+                    map[i - 1][j] = MapTileIDs.EXIT.getId();
+                } else if (Integer.parseInt(currentLineSplit[j]) <= 1) {
+                    map[i - 1][j] = Integer.parseInt(currentLineSplit[j]);
+                }
+            }
+        }
+
+        MapVO result = new MapVO(MapVO.builder()
+                .withNumberOfColumns(numberOfColumns)
+                .withNumberOfRows(numberOfRows)
+                .withMap(map)
+                .withCarList(carList)
+        );
+
+        if (MapHelper.doCarsOverlap(result)) {
+            LOGGER.error("Map file {} contains cars that overlap!", path);
+            throw new MapFileContainsOverlappingCarsException("Invalid File! (Contains overlapping cars!)");
+        }
+
+        MapHelper.bakeMap(result);
+
+        return result;
     }
 }

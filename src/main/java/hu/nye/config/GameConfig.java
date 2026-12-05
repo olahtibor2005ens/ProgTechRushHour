@@ -1,5 +1,9 @@
 package hu.nye.config;
 
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+
 public final class GameConfig {
     private static class Holder {
         private static final GameConfig INSTANCE = new GameConfig();
@@ -12,6 +16,19 @@ public final class GameConfig {
     private final String RESET_ANSI = "\u001B[0m";
 
     private final int characterOffset = 9;
+
+    private final String defaultMap =
+            "10x10\n" +
+            "1 1 1 1 1 1 1 1 1 1\n" +
+            "1 0 0 0 0 0 V 0 V 1\n" +
+            "1 0 P 2 0 0 3 0 2 E\n" +
+            "1 0 H 2 0 0 0 0 0 1\n" +
+            "1 0 0 0 0 H 3 0 0 1\n" +
+            "1 0 0 V 0 0 0 0 0 1\n" +
+            "1 0 0 3 0 H 3 0 0 1\n" +
+            "E 0 0 0 0 0 A 2 V 1\n" +
+            "1 0 H 3 0 0 0 0 2 1\n" +
+            "1 1 1 1 1 1 1 1 1 1";
 
     private GameConfig() { }
 
@@ -37,5 +54,9 @@ public final class GameConfig {
 
     public int getCharacterOffset() {
         return characterOffset;
+    }
+
+    public List<String> getDefaultMap() {
+        return Arrays.asList(defaultMap.split("\n"));
     }
 }
