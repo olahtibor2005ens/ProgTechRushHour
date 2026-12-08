@@ -35,8 +35,8 @@ public final class MapVO {
 
     public void setMap(int[][] map) {
 
-        for (int i = 0; i < numberOfColumns; i++) {
-            for (int j = 0; j < numberOfRows; j++) {
+        for (int i = 0; i < numberOfRows; i++) {
+            for (int j = 0; j < numberOfColumns; j++) {
                 this.map[i][j] = map[i][j];
             }
         }

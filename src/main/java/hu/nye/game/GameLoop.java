@@ -40,7 +40,7 @@ public class GameLoop {
         while (isRunning) {
             //Player's turn
 
-            System.out.println(MapPrinter.printMap(map.getMap()));
+            System.out.println(MapPrinter.printMap(map));
             System.out.println("What would you like to do?");
             System.out.println("(1) Move a car | (2) New Game | (3) Exit");
             String input = String.valueOf(sc.next().charAt(0));
@@ -92,8 +92,8 @@ public class GameLoop {
             }
 
             if (MapHelper.checkWin(map) == 1) {
-                System.out.println(MapPrinter.printMap(map.getMap()));
-                System.out.println("Congratulations, "+ name + ", you won!");
+                System.out.println(MapPrinter.printMap(map));
+                System.out.println("Congratulations, " + name + ", you won!");
                 isRunning = false;
                 System.exit(0);
             }
@@ -102,15 +102,15 @@ public class GameLoop {
 
             if (playerTookTurn) {
                 Random r = new Random();
-                int col = r.nextInt(1,map.getNumberOfColumns()-1);
-                int row = r.nextInt(1,map.getNumberOfRows()-1);
+                int col = r.nextInt(1, map.getNumberOfColumns() - 1);
+                int row = r.nextInt(1, map.getNumberOfRows() - 1);
                 int dist = r.nextInt(-5, 6);
 
                 LOGGER.info("AI Movement Attempt: {} {} {}", col, row, dist);
 
-                while (!CarMover.moveCar(map, col, row, dist, true)){
-                    col = r.nextInt(1,map.getNumberOfColumns()-1);
-                    row = r.nextInt(1,map.getNumberOfRows()-1);
+                while (!CarMover.moveCar(map, col, row, dist, true)) {
+                    col = r.nextInt(1, map.getNumberOfColumns() - 1);
+                    row = r.nextInt(1, map.getNumberOfRows() - 1);
                     dist = r.nextInt(-5, 6);
 
                     LOGGER.info("AI Movement Attempt: {} {} {}", col, row, dist);
@@ -119,7 +119,7 @@ public class GameLoop {
             }
 
             if (MapHelper.checkWin(map) == -1) {
-                System.out.println(MapPrinter.printMap(map.getMap()));
+                System.out.println(MapPrinter.printMap(map));
                 System.out.println("Too bad, you lost! Try again next time!");
                 isRunning = false;
                 System.exit(0);

@@ -6,7 +6,6 @@ import hu.nye.model.MapVO;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import java.util.Map;
 
 /**
  * Contains static methods for manipulating maps.
@@ -99,9 +98,9 @@ public class MapHelper {
         int result = 0;
 
         for (CarVO c: map.getCarList()) {
-            if(c.getType() == 2 && c.getEndPosC() == map.getNumberOfColumns()-2) {
+            if (c.getType() == 2 && c.getEndPosC() == map.getNumberOfColumns() - 2) {
                 result = 1;
-            } else if (c.getType() == 3 && c.getEndPosC() == map.getNumberOfColumns()-2) {
+            } else if (c.getType() == 3 && c.getEndPosC() == map.getNumberOfColumns() - 2) {
                 result = -1;
             }
         }

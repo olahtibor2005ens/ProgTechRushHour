@@ -22,7 +22,9 @@ public class CarMover {
         CarVO selectedCar = MapHelper.getCar(map, startR, startC);
 
         if (distance == 0) {
-            if (!isAI) System.out.println(CONFIG.getWrongColorCode() + "Distance cannot be 0!" + CONFIG.getResetColorCode());
+            if (!isAI) System.out.println(CONFIG.getWrongColorCode() +
+                    "Distance cannot be 0!"
+                    + CONFIG.getResetColorCode());
             LOGGER.info("{} attempted to idle", (isAI) ? "AI" : "Player");
             return false;
         }
@@ -33,7 +35,7 @@ public class CarMover {
             return false;
         }
 
-        if ((selectedCar.getType() == 2 && isAI) || (selectedCar.getType() == 3 && !isAI)){
+        if ((selectedCar.getType() == 2 && isAI) || (selectedCar.getType() == 3 && !isAI)) {
             if (!isAI) System.out.println(CONFIG.getWrongColorCode() +
                     "Cannot move the opponent's car!"
                     + CONFIG.getResetColorCode());

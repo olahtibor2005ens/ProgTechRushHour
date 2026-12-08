@@ -1,28 +1,27 @@
 package hu.nye.service.map;
 
-import hu.nye.config.GameConfig;
 import hu.nye.model.MapTileIDs;
+import hu.nye.model.MapVO;
 
 public class MapPrinter {
 
-    public static String printMap(int[][] map) {
+    public static String printMap(MapVO map) {
         String result = "\t   ";
-        GameConfig config = GameConfig.getInstance();
 
-        for (int i = 0; i < config.getNumberOfColumns() - 2; i++) {
+        for (int i = 0; i < map.getNumberOfColumns() - 2; i++) {
             result = result.concat(" " + Character.toString('a' + i) + " ");
         }
 
         result = result.concat("\n");
 
-        for (int i = 0; i < config.getNumberOfRows(); i++) {
-            if (i == 0 || i == config.getNumberOfRows() - 1) {
+        for (int i = 0; i < map.getNumberOfRows(); i++) {
+            if (i == 0 || i == map.getNumberOfRows() - 1) {
                 result = result.concat("    ");
             } else {
                 result = result.concat((i) + ".\t");
             }
-            for (int j = 0; j < config.getNumberOfColumns(); j++) {
-                result = switch (map[i][j]) {
+            for (int j = 0; j < map.getNumberOfColumns(); j++) {
+                result = switch (map.getMap()[i][j]) {
                     case 0 -> result.concat(" " + MapTileIDs.EMPTY.getDisplay() + " ");
                     case 1 -> result.concat(" " + MapTileIDs.WALL.getDisplay() + " ");
                     case 2 -> result.concat(" " + MapTileIDs.PLAYER.getDisplay() + " ");
