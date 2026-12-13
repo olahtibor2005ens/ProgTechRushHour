@@ -1,8 +1,10 @@
 package hu.nye.game;
 
 import hu.nye.config.GameConfig;
+import hu.nye.db.DatabaseManager;
 import hu.nye.model.MapVO;
 import hu.nye.service.CarMover;
+import hu.nye.service.LeaderboardPrinter;
 import hu.nye.service.map.MapHelper;
 import hu.nye.service.map.MapPrinter;
 import hu.nye.service.map.MapReader;
@@ -25,6 +27,7 @@ public class GameLoop {
     }
 
     private void loadMap() {
+        System.out.println(LeaderboardPrinter.printLeaderboard(DatabaseManager.getLeaderboard()));
         System.out.println("Enter your name!");
         name = sc.nextLine();
         System.out.println("Enter map file path!");
@@ -94,6 +97,8 @@ public class GameLoop {
             if (MapHelper.checkWin(map) == 1) {
                 System.out.println(MapPrinter.printMap(map));
                 System.out.println("Congratulations, " + name + ", you won!");
+                DatabaseManager.saveScore(name);
+                System.out.println(LeaderboardPrinter.printLeaderboard(DatabaseManager.getLeaderboard()));
                 isRunning = false;
                 System.exit(0);
             }
@@ -121,6 +126,7 @@ public class GameLoop {
             if (MapHelper.checkWin(map) == -1) {
                 System.out.println(MapPrinter.printMap(map));
                 System.out.println("Too bad, you lost! Try again next time!");
+                System.out.println(LeaderboardPrinter.printLeaderboard(DatabaseManager.getLeaderboard()));
                 isRunning = false;
                 System.exit(0);
             }

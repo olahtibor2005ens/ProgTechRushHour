@@ -16,6 +16,10 @@ public final class GameConfig {
 
     private final int characterOffset = 9;
 
+    private final String DB_URL = "jdbc:mysql://localhost:3306/rushhour";
+    private final String DB_USER = "jdbc";
+    private final String DB_PASS = "123";
+
     private final String defaultMap =
             "10x10\n" +
             "1 1 1 1 1 1 1 1 1 1\n" +
@@ -57,5 +61,17 @@ public final class GameConfig {
 
     public List<String> getDefaultMap() {
         return Arrays.asList(defaultMap.split("\n"));
+    }
+
+    public String getDB_URL() {
+        return DB_URL;
+    }
+
+    public String getDB_USER() {
+        return DB_USER;
+    }
+
+    public String getDB_PASS() {
+        return DB_PASS;
     }
 }

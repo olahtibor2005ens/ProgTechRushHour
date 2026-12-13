@@ -1,6 +1,7 @@
 package hu.nye.service.map;
 
 import hu.nye.model.CarVO;
+import hu.nye.model.MapTileIDs;
 import hu.nye.model.MapVO;
 
 import java.util.ArrayList;
@@ -97,14 +98,21 @@ public class MapHelper {
     public static int checkWin(MapVO map) {
         int result = 0;
 
-        for (CarVO c: map.getCarList()) {
-            if (c.getType() == 2 && c.getEndPosC() == map.getNumberOfColumns() - 2) {
-                result = 1;
-            } else if (c.getType() == 3 && c.getEndPosC() == map.getNumberOfColumns() - 2) {
-                result = -1;
+        int[][] mapMatrix = map.getMap();
+
+        for (CarVO c : map.getCarList()) {
+            if (c.getType() == 2) {
+                if (mapMatrix[c.getPosR()][c.getPosC() - 1] == MapTileIDs.EXIT.getId() ||
+                        mapMatrix[c.getPosR()][c.getEndPosC() + 1] == MapTileIDs.EXIT.getId()) {
+                    result = 1;
+                }
+            } else if (c.getType() == 3) {
+                if (mapMatrix[c.getPosR()][c.getPosC() - 1] == MapTileIDs.EXIT.getId() ||
+                        mapMatrix[c.getPosR()][c.getEndPosC() + 1] == MapTileIDs.EXIT.getId()) {
+                    result = -1;
+                }
             }
         }
-
         return result;
     }
 }
